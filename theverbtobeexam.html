@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb "To Be" — Examen</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --burnt:#8B3A1A; --rust:#C0541A; --amber:#D4821A; --gold:#E8A830;
+  --sand:#F2C87E; --cream:#FBF4E8; --fog:#EDE3D4; --forest:#3D5A3E;
+  --ink:#1E1206; --white:#FFFDF8; --ok:#2D6A4F; --err:#9B2226;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+
+header{background:var(--burnt);padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:rgba(232,168,48,.12);}
+header::after{content:'';position:absolute;bottom:-60px;left:-40px;width:200px;height:200px;border-radius:50%;background:rgba(232,168,48,.08);}
+.header-tag{display:inline-block;background:rgba(255,255,255,.12);color:var(--sand);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:5px 16px;border-radius:20px;margin-bottom:16px;}
+header h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:10px;}
+header h1 em{color:var(--gold);font-style:italic;}
+header p{color:rgba(255,255,255,.7);font-size:.97rem;font-weight:300;}
+
+.score-bar{background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:12px 28px;flex-wrap:wrap;gap:10px;}
+.score-display{color:var(--sand);font-weight:700;font-size:.92rem;}
+.score-display span{color:var(--gold);font-size:1.15rem;}
+.btn-reset-all{background:var(--amber);color:var(--ink);border:none;padding:8px 22px;border-radius:20px;font-family:'DM Sans',sans-serif;font-size:.85rem;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-reset-all:hover{background:var(--gold);transform:scale(1.03);}
+.progress-track{height:5px;background:rgba(0,0,0,.1);}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--rust),var(--gold));transition:width .4s ease;}
+
+main{max-width:900px;margin:0 auto;padding:40px 20px 80px;}
+
+.section-header{display:flex;align-items:center;gap:16px;margin:48px 0 24px;padding-bottom:14px;border-bottom:2px solid var(--amber);}
+.section-badge{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-weight:900;font-size:1rem;color:var(--white);flex-shrink:0;}
+.badge-pos{background:var(--rust);}
+.badge-neg{background:var(--burnt);}
+.badge-q{background:var(--forest);}
+.badge-tag{background:var(--amber);color:var(--ink);}
+.section-info h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--burnt);}
+.section-info p{font-size:.82rem;color:#888;margin-top:2px;}
+
+.ex-card{background:var(--white);border-radius:14px;padding:24px 26px;margin-bottom:16px;box-shadow:0 2px 16px rgba(0,0,0,.07);border:1px solid var(--fog);animation:fadeUp .4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.ex-header{display:flex;align-items:flex-start;gap:14px;margin-bottom:16px;}
+.ex-num{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:50%;font-weight:700;font-size:.78rem;color:var(--white);flex-shrink:0;margin-top:1px;}
+.num-pos{background:var(--rust);}
+.num-neg{background:var(--burnt);}
+.num-q{background:var(--forest);}
+.num-tag{background:var(--amber);color:var(--ink);}
+.ex-type-badge{display:inline-block;font-size:9px;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:3px 10px;border-radius:10px;margin-bottom:6px;background:var(--fog);color:var(--amber);}
+.ex-prompt{font-size:1rem;color:var(--ink);line-height:1.6;}
+.ex-prompt strong{color:var(--burnt);}
+.sentence-display{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--rust);font-style:italic;margin:8px 0 14px;line-height:1.5;}
+.blank{color:var(--gold);border-bottom:2px solid var(--gold);padding:0 6px;font-style:normal;}
+
+.ex-input{display:block;width:100%;max-width:420px;padding:10px 15px;border:2px solid var(--fog);border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.97rem;color:var(--ink);background:#fdfaf5;outline:none;margin-bottom:14px;transition:border-color .2s;}
+.ex-input:focus{border-color:var(--amber);background:var(--white);}
+.ex-input.iok{border-color:var(--ok)!important;background:#edf7f1!important;}
+.ex-input.ierr{border-color:var(--err)!important;background:#fdf0f0!important;}
+
+.mc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.mc-opt{padding:12px 16px;border:2px solid var(--fog);border-radius:8px;background:var(--white);font-family:'DM Sans',sans-serif;font-size:.93rem;font-weight:500;cursor:pointer;transition:border-color .18s,background .18s;text-align:left;color:var(--ink);touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.mc-opt:hover:not([disabled]){border-color:var(--amber);background:var(--cream);}
+.mc-opt.msel{border-color:var(--amber);background:var(--cream);}
+.mc-opt.mok{border-color:var(--ok)!important;background:#edf7f1!important;color:var(--ok)!important;font-weight:700;}
+.mc-opt.merr{border-color:var(--err)!important;background:#fdf0f0!important;color:var(--err)!important;}
+
+.reorder-area{margin-bottom:14px;}
+.blabel{font-size:.72rem;color:#999;margin-bottom:6px;letter-spacing:1px;text-transform:uppercase;}
+.word-bank{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;padding:8px;background:var(--fog);border-radius:8px;}
+.drop-zone{display:flex;flex-wrap:wrap;gap:8px;min-height:50px;padding:10px;border:2px dashed var(--amber);border-radius:8px;background:var(--white);align-items:center;}
+.drop-zone.dov{background:#fef5e4;border-color:var(--rust);}
+.chip{padding:9px 16px;background:var(--amber);color:var(--ink);border-radius:20px;font-weight:700;font-size:.9rem;cursor:pointer;user-select:none;transition:background .15s;border:none;font-family:'DM Sans',sans-serif;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.chip.placed{background:var(--rust);color:var(--white);}
+.chip:hover{background:var(--gold);transform:scale(1.05);}
+.chip.placed{background:var(--rust);color:var(--white);}
+.dhint{font-size:.75rem;color:#bbb;font-style:italic;padding:4px;}
+
+.ex-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.btn-check{background:var(--burnt);color:var(--white);border:none;padding:11px 24px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer;transition:background .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.btn-check:hover{background:var(--rust);transform:translateY(-1px);}
+.btn-rst{background:transparent;color:var(--amber);border:1.5px solid var(--amber);padding:10px 18px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;transition:background .2s,color .2s;touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
+.btn-rst:hover{background:var(--amber);color:var(--ink);}
+
+.submit-bar{text-align:center;margin-top:40px;}
+.btn-submit{background:var(--gold);color:var(--ink);border:none;padding:14px 48px;border-radius:30px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.5px;transition:all .2s;box-shadow:0 4px 20px rgba(232,168,48,.35);}
+.btn-submit:hover{background:var(--amber);transform:translateY(-2px);}
+#final-result{display:none;background:var(--burnt);color:var(--white);border-radius:16px;padding:36px 32px;margin-top:48px;text-align:center;box-shadow:0 8px 40px rgba(139,58,26,.35);}
+#final-result h3{font-family:'Playfair Display',serif;font-size:2rem;font-weight:900;color:var(--gold);margin-bottom:12px;}
+.big-score{font-size:4rem;font-weight:900;line-height:1;margin:16px 0;}
+.grade-msg{font-size:1.25rem;color:var(--sand);font-weight:700;margin-top:8px;}
+
+/* ── RAMONCITO BOT ── */
+/* The bot floats in the bottom-right; pointer-events only on its own elements */
+#rbot-wrap{
+  position:fixed;bottom:16px;right:16px;z-index:9999;
+  display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+}
+#rbot-board{
+  background:var(--white);border:2px solid var(--amber);
+  border-radius:14px 14px 0 14px;
+  box-shadow:0 8px 32px rgba(139,58,26,.28);
+  width:300px;max-width:calc(100vw - 32px);
+  padding:16px 18px 14px;
+  max-height:60vh;overflow-y:auto;
+  transform:scale(.9) translateY(10px);opacity:0;
+  transition:opacity .3s ease,transform .3s ease;
+  pointer-events:none;
+  position:relative;
+}
+#rbot-board.vis{opacity:1;transform:scale(1) translateY(0);pointer-events:all;}
+#rbot-board::after{content:'';position:absolute;bottom:-10px;right:12px;border-left:10px solid transparent;border-right:10px solid transparent;border-top:10px solid var(--amber);}
+.rbot-head{display:flex;align-items:center;gap:8px;margin-bottom:10px;}
+.rbot-av{width:38px;height:38px;border-radius:50%;background:var(--burnt);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0;}
+.rbot-name{font-weight:700;font-size:.9rem;color:var(--burnt);}
+.rbot-sub{font-size:.7rem;color:var(--amber);letter-spacing:1px;text-transform:uppercase;}
+#rbot-msg{font-size:.86rem;line-height:1.6;color:var(--ink);}
+#rbot-msg strong{color:var(--burnt);}
+#rbot-msg em{color:var(--rust);}
+.rbot-close{position:absolute;top:8px;right:10px;background:none;border:none;cursor:pointer;color:#bbb;font-size:1.1rem;padding:4px;line-height:1;touch-action:manipulation;}
+.rbot-close:hover{color:var(--rust);}
+#rbot-btn{
+  width:58px;height:58px;border-radius:50%;
+  background:var(--burnt);
+  display:flex;align-items:center;justify-content:center;font-size:1.6rem;
+  box-shadow:0 4px 18px rgba(139,58,26,.45);
+  cursor:pointer;transition:transform .2s;
+  border:2px solid var(--gold);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  flex-shrink:0;
+}
+#rbot-btn:hover{transform:scale(1.08);}
+#rbot-btn:active{transform:scale(.96);}
+
+@media(max-width:600px){.mc-grid{grid-template-columns:1fr;}.ex-card{padding:18px 16px;}header{padding:36px 16px 28px;}}
+</style>
+</head>
+<body>
+
+<!-- RAMONCITO BOT -->
+<div id="rbot-wrap">
+  <div id="rbot-board">
+    <button class="rbot-close" onclick="botClose()">✕</button>
+    <div class="rbot-head">
+      <div class="rbot-av">🤖</div>
+      <div><div class="rbot-name">RamoncitoBot</div><div class="rbot-sub">Tutor de inglés</div></div>
+    </div>
+    <div id="rbot-msg">¡Hola! Soy <strong>RamoncitoBot</strong>. Presiona <em>Check</em> en cualquier ejercicio y te digo cómo mejorar. 📚</div>
+  </div>
+  <div id="rbot-btn" onclick="botToggle()" title="RamoncitoBot">🤖</div>
+</div>
+
+<form style="display:none" aria-hidden="true">
+  <input type="text" name="username" tabindex="-1">
+  <input type="password" name="password" tabindex="-1">
+</form>
+<header>
+  <div class="header-tag">English · Beginner · Exam</div>
+  <h1>The Verb <em>"To Be"</em></h1>
+  <p>39 ejercicios — Formas positiva, negativa e interrogativa</p>
+</header>
+
+<div class="score-bar">
+  <div class="score-display">Correctas: <span id="scoreN">0</span> / 39</div>
+  <button class="btn-reset-all" onclick="resetAll()">↺ Reiniciar todo</button>
+</div>
+<div class="progress-track"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+
+<main>
+
+<!-- ══ SECCIÓN A — AFIRMATIVA ══ -->
+<div class="section-header">
+  <div class="section-badge badge-pos">A</div>
+  <div class="section-info">
+    <h2>Affirmative Form</h2>
+    <p>Forma positiva del verbo "to be" — 10 ejercicios</p>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">1</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta (am / is / are):</p>
+    <p class="sentence-display">I <span class="blank">____</span> a student.</p>
+  </div></div>
+  <input class="ex-input" id="a1" placeholder="Escribe aquí…" autocomplete="new-password" name="f1" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('a1',['am'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a1')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">2</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">Elige la opción correcta:</p>
+    <p class="sentence-display">She <span class="blank">____</span> a nurse.</p>
+  </div></div>
+  <div class="mc-grid" id="g-a2">
+    <button class="mc-opt" onclick="pick(this,'g-a2')">am</button>
+    <button class="mc-opt" onclick="pick(this,'g-a2')">is</button>
+    <button class="mc-opt" onclick="pick(this,'g-a2')">are</button>
+    <button class="mc-opt" onclick="pick(this,'g-a2')">be</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-a2',['is'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-a2')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">3</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta (am / is / are):</p>
+    <p class="sentence-display">They <span class="blank">____</span> engineers.</p>
+  </div></div>
+  <input class="ex-input" id="a3" placeholder="Escribe aquí…" autocomplete="new-password" name="f2" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('a3',['are'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a3')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">4</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">Elige la opción correcta:</p>
+    <p class="sentence-display">It <span class="blank">____</span> very cold today.</p>
+  </div></div>
+  <div class="mc-grid" id="g-a4">
+    <button class="mc-opt" onclick="pick(this,'g-a4')">am</button>
+    <button class="mc-opt" onclick="pick(this,'g-a4')">are</button>
+    <button class="mc-opt" onclick="pick(this,'g-a4')">is</button>
+    <button class="mc-opt" onclick="pick(this,'g-a4')">were</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-a4',['is'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-a4')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">5</div><div>
+    <div class="ex-type-badge">Open Answer</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> en positivo con estos elementos: <strong>We / from / Mexico City</strong><br><small style="color:#999">Respuesta esperada: <em>We are from Mexico City.</em></small></p>
+  </div></div>
+  <input class="ex-input" id="a5" placeholder="Escribe la oración completa…" style="max-width:100%" autocomplete="new-password" name="f3" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('a5',['we are from mexico city.','we are from mexico city'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a5')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">6</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta:</p>
+    <p class="sentence-display">He <span class="blank">____</span> 30 years old.</p>
+  </div></div>
+  <input class="ex-input" id="a6" placeholder="Escribe aquí…" autocomplete="new-password" name="f4" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('a6',['is'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a6')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">7</div><div>
+    <div class="ex-type-badge">Word Order</div>
+    <p class="ex-prompt">Ordena las palabras para formar una oración correcta (toca o arrastra):</p>
+  </div></div>
+  <div class="reorder-area">
+    <p class="blabel">Banco de palabras</p>
+    <div class="word-bank" id="bk-a7">
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-a7','bk-a7')">teacher</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-a7','bk-a7')">a</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-a7','bk-a7')">You</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-a7','bk-a7')">are</button>
+    </div>
+    <p class="blabel" style="margin-top:8px">Tu respuesta</p>
+    <div class="drop-zone" id="dz-a7" ondragover="dover(event)" ondragleave="dleave(event)" ondrop="ddrop(event,'dz-a7','bk-a7')"><span class="dhint">Vacío</span></div>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkOrder('dz-a7',['you are a teacher'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstOrder('dz-a7','bk-a7')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">8</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál es la contracción correcta de <em style="color:var(--rust)">"I am happy."</em>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-a8">
+    <button class="mc-opt" onclick="pick(this,'g-a8')">I's happy.</button>
+    <button class="mc-opt" onclick="pick(this,'g-a8')">I'm happy.</button>
+    <button class="mc-opt" onclick="pick(this,'g-a8')">I're happy.</button>
+    <button class="mc-opt" onclick="pick(this,'g-a8')">I'am happy.</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-a8',[`I'm happy.`],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-a8')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">9</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta:</p>
+    <p class="sentence-display">My parents <span class="blank">____</span> doctors.</p>
+  </div></div>
+  <input class="ex-input" id="a9" placeholder="Escribe aquí…" autocomplete="new-password" name="f5" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('a9',['are'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a9')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-pos">10</div><div>
+    <div class="ex-type-badge">Open Answer</div>
+    <p class="ex-prompt">Escribe una oración afirmativa presentándote. Debe incluir <strong>"am"</strong> y/o <strong>"is"</strong>.<br><em style="color:var(--rust);font-size:.9rem">Ejemplo de estructura: My name is [nombre]. I am a student.</em></p>
+  </div></div>
+  <input class="ex-input" id="a10" placeholder="Escribe tu presentación…" style="max-width:100%" autocomplete="new-password" name="f6" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkContains('a10',['am','is'],'pos')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('a10')">↺</button>
+  </div>
+</div>
+
+<!-- ══ SECCIÓN B — NEGATIVA ══ -->
+<div class="section-header">
+  <div class="section-badge badge-neg">B</div>
+  <div class="section-info">
+    <h2>Negative Form</h2>
+    <p>Forma negativa del verbo "to be" — 10 ejercicios</p>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">11</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo las palabras negativas</strong> que faltan (is not / isn't):</p>
+    <p class="sentence-display">She <span class="blank">____</span> a lawyer.</p>
+  </div></div>
+  <input class="ex-input" id="b1" placeholder="Escribe aquí…" autocomplete="new-password" name="f7" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('b1',['is not',`isn't`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b1')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">12</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">Elige la forma negativa correcta para el sujeto "I":</p>
+    <p class="sentence-display">I <span class="blank">____</span> tired.</p>
+  </div></div>
+  <div class="mc-grid" id="g-b2">
+    <button class="mc-opt" onclick="pick(this,'g-b2')">isn't</button>
+    <button class="mc-opt" onclick="pick(this,'g-b2')">am not</button>
+    <button class="mc-opt" onclick="pick(this,'g-b2')">aren't</button>
+    <button class="mc-opt" onclick="pick(this,'g-b2')">amn't</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-b2',['am not'],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-b2')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">13</div><div>
+    <div class="ex-type-badge">Transform</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> en negativo:<br><small style="color:#999">Ejemplo de estructura: <em>They aren't ready.</em></small></p>
+    <p class="sentence-display">They are ready.</p>
+  </div></div>
+  <input class="ex-input" id="b3" placeholder="Escribe la oración negativa…" style="max-width:100%" autocomplete="new-password" name="f8" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('b3',[`they aren't ready.`,`they are not ready.`,`they aren't ready`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b3')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">14</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál es la contracción negativa correcta de:</p>
+    <p class="sentence-display">He is not at home.</p>
+  </div></div>
+  <div class="mc-grid" id="g-b4">
+    <button class="mc-opt" onclick="pick(this,'g-b4')">He aren't at home.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b4')">He isn't at home.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b4')">He am not at home.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b4')">He not is at home.</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-b4',[`He isn't at home.`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-b4')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">15</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo las palabras negativas</strong> que faltan (aren't / are not):</p>
+    <p class="sentence-display">We <span class="blank">____</span> from Spain. We are from Mexico.</p>
+  </div></div>
+  <input class="ex-input" id="b5" placeholder="Escribe aquí…" autocomplete="new-password" name="f9" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('b5',[`aren't`,`are not`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b5')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">16</div><div>
+    <div class="ex-type-badge">Word Order</div>
+    <p class="ex-prompt">Ordena para formar una oración negativa (toca o arrastra):</p>
+  </div></div>
+  <div class="reorder-area">
+    <p class="blabel">Banco de palabras</p>
+    <div class="word-bank" id="bk-b6">
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-b6','bk-b6')">student</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-b6','bk-b6')">not</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-b6','bk-b6')">is</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-b6','bk-b6')">He</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-b6','bk-b6')">a</button>
+    </div>
+    <p class="blabel" style="margin-top:8px">Tu respuesta</p>
+    <div class="drop-zone" id="dz-b6" ondragover="dover(event)" ondragleave="dleave(event)" ondrop="ddrop(event,'dz-b6','bk-b6')"><span class="dhint">Vacío</span></div>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkOrder('dz-b6',['he is not a student'],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstOrder('dz-b6','bk-b6')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">17</div><div>
+    <div class="ex-type-badge">Transform</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> en negativo:<br><small style="color:#999">Ejemplo de estructura: <em>You aren't late.</em></small></p>
+    <p class="sentence-display">You are late.</p>
+  </div></div>
+  <input class="ex-input" id="b7" placeholder="Escribe la forma negativa…" style="max-width:100%" autocomplete="new-password" name="f10" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('b7',[`you aren't late.`,`you are not late.`,`you aren't late`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b7')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">18</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál oración negativa está bien formada?</p>
+  </div></div>
+  <div class="mc-grid" id="g-b8">
+    <button class="mc-opt" onclick="pick(this,'g-b8')">The coffee not is hot.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b8')">The coffee isn't hot.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b8')">The coffee aren't hot.</button>
+    <button class="mc-opt" onclick="pick(this,'g-b8')">The coffee am not hot.</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-b8',[`The coffee isn't hot.`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-b8')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">19</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo las palabras negativas</strong> que faltan (isn't / is not):</p>
+    <p class="sentence-display">My sister <span class="blank">____</span> angry. She is happy.</p>
+  </div></div>
+  <input class="ex-input" id="b9" placeholder="Escribe aquí…" autocomplete="new-password" name="f11" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('b9',[`isn't`,`is not`],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b9')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-neg">20</div><div>
+    <div class="ex-type-badge">Open Answer</div>
+    <p class="ex-prompt">Escribe una oración negativa sobre ti. Debe contener <strong>"am not"</strong>.<br><em style="color:var(--rust);font-size:.9rem">Ejemplo de estructura: I am not a teacher.</em></p>
+  </div></div>
+  <input class="ex-input" id="b10" placeholder="Escribe tu oración negativa…" style="max-width:100%" autocomplete="new-password" name="f12" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkContains('b10',['am not'],'neg')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('b10')">↺</button>
+  </div>
+</div>
+
+<!-- ══ SECCIÓN C — PREGUNTAS YES/NO ══ -->
+<div class="section-header">
+  <div class="section-badge badge-q">C</div>
+  <div class="section-info">
+    <h2>Question Form — Yes / No</h2>
+    <p>Forma interrogativa — 10 ejercicios</p>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">21</div><div>
+    <div class="ex-type-badge">Transform</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> como pregunta:<br><small style="color:#999">Ejemplo de estructura: <em>Is she tired?</em></small></p>
+    <p class="sentence-display">She is tired.</p>
+  </div></div>
+  <input class="ex-input" id="c1" placeholder="Escribe la pregunta…" style="max-width:100%" autocomplete="new-password" name="f13" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c1',['is she tired?'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c1')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">22</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál es la pregunta correcta para: <em style="color:var(--rust)">"You are a doctor."</em>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-c2">
+    <button class="mc-opt" onclick="pick(this,'g-c2')">You are a doctor?</button>
+    <button class="mc-opt" onclick="pick(this,'g-c2')">Is you a doctor?</button>
+    <button class="mc-opt" onclick="pick(this,'g-c2')">Are you a doctor?</button>
+    <button class="mc-opt" onclick="pick(this,'g-c2')">Do you are a doctor?</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-c2',['Are you a doctor?'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-c2')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">23</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta al inicio:</p>
+    <p class="sentence-display"><span class="blank">____</span> they ready?</p>
+  </div></div>
+  <input class="ex-input" id="c3" placeholder="Escribe aquí…" autocomplete="new-password" name="f14" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c3',['are'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c3')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">24</div><div>
+    <div class="ex-type-badge">Word Order</div>
+    <p class="ex-prompt">Ordena para formar una pregunta (toca o arrastra):</p>
+  </div></div>
+  <div class="reorder-area">
+    <p class="blabel">Banco de palabras</p>
+    <div class="word-bank" id="bk-c4">
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-c4','bk-c4')">from</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-c4','bk-c4')">you</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-c4','bk-c4')">Are</button>
+      <button class="chip" draggable="true" ondragstart="dstart(event)" onclick="tap(this,'dz-c4','bk-c4')">Mexico?</button>
+    </div>
+    <p class="blabel" style="margin-top:8px">Tu respuesta</p>
+    <div class="drop-zone" id="dz-c4" ondragover="dover(event)" ondragleave="dleave(event)" ondrop="ddrop(event,'dz-c4','bk-c4')"><span class="dhint">Vacío</span></div>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkOrder('dz-c4',['are you from mexico?'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstOrder('dz-c4','bk-c4')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">25</div><div>
+    <div class="ex-type-badge">Short Answer</div>
+    <p class="ex-prompt">Escribe la <strong>respuesta corta</strong> afirmativa completa:<br><small style="color:#999">Formato: <em>Yes, I am.</em></small></p>
+    <p class="sentence-display">Are you a student?</p>
+  </div></div>
+  <input class="ex-input" id="c5" placeholder="Escribe la respuesta corta…" style="max-width:100%" autocomplete="new-password" name="f15" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c5',['yes, i am.','yes, i am'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c5')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">26</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta al inicio:</p>
+    <p class="sentence-display"><span class="blank">____</span> he your brother?</p>
+  </div></div>
+  <input class="ex-input" id="c6" placeholder="Escribe aquí…" autocomplete="new-password" name="f16" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c6',['is'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c6')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">27</div><div>
+    <div class="ex-type-badge">Transform</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> como pregunta:<br><small style="color:#999">Ejemplo de estructura: <em>Are we in the right classroom?</em></small></p>
+    <p class="sentence-display">We are in the right classroom.</p>
+  </div></div>
+  <input class="ex-input" id="c7" placeholder="Escribe la pregunta…" style="max-width:100%" autocomplete="new-password" name="f17" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c7',['are we in the right classroom?'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c7')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">28</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál es la respuesta corta correcta para <em style="color:var(--rust)">"Is the office open?"</em>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-c8">
+    <button class="mc-opt" onclick="pick(this,'g-c8')">Yes, it are.</button>
+    <button class="mc-opt" onclick="pick(this,'g-c8')">Yes, is it.</button>
+    <button class="mc-opt" onclick="pick(this,'g-c8')">Yes, it is.</button>
+    <button class="mc-opt" onclick="pick(this,'g-c8')">Yes, it am.</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-c8',['Yes, it is.'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-c8')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">29</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la palabra</strong> que falta:</p>
+    <p class="sentence-display">What <span class="blank">____</span> your name?</p>
+  </div></div>
+  <input class="ex-input" id="c9" placeholder="Escribe aquí…" autocomplete="new-password" name="f18" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('c9',['is'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c9')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-q">30</div><div>
+    <div class="ex-type-badge">Open Answer</div>
+    <p class="ex-prompt">Escribe una pregunta con <strong>to be</strong> para saber la edad. Debe contener <strong>"are"</strong> o <strong>"is"</strong>.<br><em style="color:var(--rust);font-size:.9rem">Ejemplo de estructura: How old are you?</em></p>
+  </div></div>
+  <input class="ex-input" id="c10" placeholder="Escribe tu pregunta…" style="max-width:100%" autocomplete="new-password" name="f19" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkContains('c10',['are','is'],'q')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('c10')">↺</button>
+  </div>
+</div>
+
+<!-- ══ SECCIÓN D — TAG QUESTIONS ══ -->
+<div class="section-header">
+  <div class="section-badge badge-tag">D</div>
+  <div class="section-info">
+    <h2>Tag Questions — Antiinterrogativas</h2>
+    <p>Preguntas confirmativas con "to be" — 9 ejercicios</p>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">31</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la tag negativa</strong> que falta:<br><small style="color:#999">Regla: oración positiva → tag negativa</small></p>
+    <p class="sentence-display">You are a student, <span class="blank">____</span> you?</p>
+  </div></div>
+  <input class="ex-input" id="d1" placeholder="Escribe aquí…" autocomplete="new-password" name="f20" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('d1',[`aren't`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('d1')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">32</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál tag question es correcta?</p>
+    <p class="sentence-display">She is your teacher, <span class="blank">____</span>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-d2">
+    <button class="mc-opt" onclick="pick(this,'g-d2')">aren't she?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d2')">isn't she?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d2')">is she?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d2')">am not she?</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-d2',[`isn't she?`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-d2')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">33</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la tag</strong> que falta (verbo neg. + pronombre):</p>
+    <p class="sentence-display">They are engineers, <span class="blank">____</span>?</p>
+  </div></div>
+  <input class="ex-input" id="d3" placeholder="Escribe aquí…" autocomplete="new-password" name="f21" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('d3',[`aren't they`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('d3')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">34</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál es la tag question correcta?</p>
+    <p class="sentence-display">It is cold today, <span class="blank">____</span>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-d4">
+    <button class="mc-opt" onclick="pick(this,'g-d4')">aren't it?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d4')">is it?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d4')">isn't it?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d4')">not it?</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-d4',[`isn't it?`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-d4')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">35</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la tag negativa</strong> que falta:<br><small style="color:#999">Excepción: "I am…" usa <em>aren't</em> en la tag</small></p>
+    <p class="sentence-display">I am late, <span class="blank">____</span> I?</p>
+  </div></div>
+  <input class="ex-input" id="d5" placeholder="Escribe aquí…" autocomplete="new-password" name="f22" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('d5',[`aren't`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('d5')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">36</div><div>
+    <div class="ex-type-badge">Fill in the blank</div>
+    <p class="ex-prompt">Escribe <strong>solo la tag</strong> que falta (verbo neg. + pronombre):</p>
+    <p class="sentence-display">We are in the right place, <span class="blank">____</span>?</p>
+  </div></div>
+  <input class="ex-input" id="d6" placeholder="Escribe aquí…" autocomplete="new-password" name="f23" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('d6',[`aren't we`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('d6')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">37</div><div>
+    <div class="ex-type-badge">Multiple Choice</div>
+    <p class="ex-prompt">¿Cuál tag question completa correctamente la oración?</p>
+    <p class="sentence-display">Your friends are from Monterrey, <span class="blank">____</span>?</p>
+  </div></div>
+  <div class="mc-grid" id="g-d7">
+    <button class="mc-opt" onclick="pick(this,'g-d7')">isn't they?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d7')">aren't they?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d7')">are they?</button>
+    <button class="mc-opt" onclick="pick(this,'g-d7')">aren't your friends?</button>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkMC('g-d7',[`aren't they?`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstMC('g-d7')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">38</div><div>
+    <div class="ex-type-badge">Open Answer</div>
+    <p class="ex-prompt">Escribe la <strong>oración completa</strong> con su tag question.<br><small style="color:#999">Elementos: <em>He / teacher</em> → <em>He is a teacher, isn't he?</em></small></p>
+  </div></div>
+  <input class="ex-input" id="d8" placeholder="Escribe la oración con tag…" style="max-width:100%" autocomplete="new-password" name="f24" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkFill('d8',[`he is a teacher, isn't he?`,`he is a teacher, is he not?`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstFill('d8')">↺</button>
+  </div>
+</div>
+
+<div class="ex-card">
+  <div class="ex-header"><div class="ex-num num-tag">39</div><div>
+    <div class="ex-type-badge">Double Fill in the blank</div>
+    <p class="ex-prompt">Completa los dos espacios de la oración:</p>
+    <p class="sentence-display">You <span class="blank">____</span> happy, <span class="blank">____</span> you?</p>
+  </div></div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+    <div>
+      <p style="font-size:.75rem;color:#999;margin-bottom:4px;font-weight:600;">Espacio 1 — verbo</p>
+      <input class="ex-input" id="d9a" placeholder="Escribe aquí…" style="max-width:170px;margin-bottom:0" autocomplete="new-password" name="f25" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+    </div>
+    <div>
+      <p style="font-size:.75rem;color:#999;margin-bottom:4px;font-weight:600;">Espacio 2 — tag</p>
+      <input class="ex-input" id="d9b" placeholder="Escribe aquí…" style="max-width:170px;margin-bottom:0" autocomplete="new-password" name="f26" spellcheck="false" data-lpignore="true" data-form-type="other" inputmode="text">
+    </div>
+  </div>
+  <div class="ex-actions">
+    <button class="btn-check" onclick="chkDouble('d9a',['are'],'d9b',[`aren't`],'tag')">✓ Check</button>
+    <button class="btn-rst" onclick="rstDouble('d9a','d9b')">↺</button>
+  </div>
+</div>
+
+<div class="submit-bar">
+  <button class="btn-submit" onclick="submitExam()">📋 Ver Resultado Final</button>
+</div>
+<div id="final-result">
+  <h3>Resultado del Examen</h3>
+  <div class="big-score" id="scoreDisplay">0/39</div>
+  <div class="grade-msg" id="gradeMsg"></div>
+  <p id="gradeDetail" style="margin-top:12px"></p>
+</div>
+</main>
+
+<script>
+// ── STATE ──────────────────────────────────
+const S = {};        // exId → bool
+const mcPick = {};   // gridId → text
+let dragEl = null;
+let botVisible = false;
+
+function mark(id, ok) {
+  S[id] = ok;
+  refreshScore();
+}
+
+// ── RAMONCITO BOT ──────────────────────────
+const TIPS = {
+  pos:{
+    ok:'¡Correcto! ✅ Recuerda: <strong>I → am</strong> · <strong>He/She/It → is</strong> · <strong>You/We/They → are</strong>.',
+    err:'⚠️ Revisa el sujeto. <strong>I → am</strong> · <strong>He/She/It → is</strong> · <strong>You/We/They → are</strong>.'
+  },
+  neg:{
+    ok:'¡Muy bien! ✅ La negativa: <strong>am not / isn\'t / aren\'t</strong>. "I amn\'t" no existe.',
+    err:'⚠️ Recuerda: <strong>is not → isn\'t</strong> · <strong>are not → aren\'t</strong>. Con "I" se dice <strong>"am not"</strong> (sin contracción).'
+  },
+  q:{
+    ok:'¡Excelente! ✅ En preguntas el verbo va <strong>primero</strong>: <em>Is she…? / Are they…?</em>',
+    err:'⚠️ En preguntas invierte el orden: <strong>Verbo + Sujeto + …?</strong> Ej: <em>Is she tired?</em> no "She is tired?"'
+  },
+  tag:{
+    ok:'¡Genial! ✅ Tag questions: oración positiva → tag <strong>negativa</strong>. Ej: <em>…, isn\'t she?</em>',
+    err:'⚠️ Regla de tags: oración positiva → tag negativa. Usa el mismo verbo pero en negativo. Ej: <em>They are…, aren\'t they?</em>'
+  }
+};
+
+let _botTimer = null;
+function botSay(html) {
+  document.getElementById('rbot-msg').innerHTML = html;
+  const b = document.getElementById('rbot-board');
+  b.classList.add('vis');
+  botVisible = true;
+  // Auto-dismiss only correct messages after 4s; keep errors open
+  if (_botTimer) clearTimeout(_botTimer);
+  if (html.includes('✅')) {
+    _botTimer = setTimeout(() => botClose(), 4000);
+  }
+}
+function botClose() {
+  document.getElementById('rbot-board').classList.remove('vis');
+  botVisible = false;
+}
+function botToggle() {
+  if (botVisible) botClose();
+  else { document.getElementById('rbot-board').classList.add('vis'); botVisible = true; }
+}
+
+// ── CHECK FUNCTIONS ────────────────────────
+function normalize(s){
+  // normalise curly/straight apostrophes and smart quotes so comparisons never fail
+  return s.toLowerCase()
+    .replace(/‘|’|ʼ|`/g,"'")
+    .replace(/“|”/g,'"')
+    .trim();
+}
+function chkFill(id, corrects, section) {
+  const el = document.getElementById(id);
+  const v = normalize(el.value);
+  if (!v) { botSay('✏️ Escribe tu respuesta en el campo primero.'); return; }
+  const ok = corrects.map(c => normalize(c)).includes(v);
+  el.classList.toggle('iok', ok);
+  el.classList.toggle('ierr', !ok);
+  const corr = corrects.map(c => `<strong>"${c}"</strong>`).join(' o ');
+  botSay(ok ? TIPS[section].ok : `${TIPS[section].err}<br><span style="font-size:.82rem;color:#666;margin-top:5px;display:block;">Respuesta esperada: ${corr}</span>`);
+  mark(id, ok);
+}
+
+function chkContains(id, kws, section) {
+  const el = document.getElementById(id);
+  const v = normalize(el.value);
+  if (!v) { botSay('✏️ Escribe tu oración primero.'); return; }
+  const ok = kws.some(k => v.includes(normalize(k)));
+  el.classList.toggle('iok', ok);
+  el.classList.toggle('ierr', !ok);
+  botSay(ok ? TIPS[section].ok : `${TIPS[section].err}<br><span style="font-size:.82rem;color:#666;margin-top:5px;display:block;">Tu oración debe incluir: <strong>${kws.join('</strong> o <strong>')}</strong></span>`);
+  mark(id, ok);
+}
+
+function chkDouble(id1, c1s, id2, c2s, section) {
+  const e1 = document.getElementById(id1), e2 = document.getElementById(id2);
+  const v1 = normalize(e1.value), v2 = normalize(e2.value);
+  if (!v1 || !v2) { botSay('✏️ Completa los dos espacios antes de verificar.'); return; }
+  const ok1 = c1s.map(c=>normalize(c)).includes(v1);
+  const ok2 = c2s.map(c=>normalize(c)).includes(v2);
+  const ok = ok1 && ok2;
+  e1.classList.toggle('iok',ok1); e1.classList.toggle('ierr',!ok1);
+  e2.classList.toggle('iok',ok2); e2.classList.toggle('ierr',!ok2);
+  let msg = ok ? TIPS[section].ok : TIPS[section].err;
+  if (!ok1) msg += `<br>⚠️ Espacio 1: verbo correcto → <strong>"${c1s[0]}"</strong>`;
+  if (!ok2) msg += `<br>⚠️ Espacio 2: tag correcta → <strong>"${c2s[0]}"</strong>`;
+  botSay(msg);
+  mark('d9', ok);
+}
+
+function pick(btn, gid) {
+  document.querySelectorAll('#'+gid+' .mc-opt').forEach(b => b.classList.remove('msel'));
+  btn.classList.add('msel');
+  mcPick[gid] = btn.textContent.trim();
+}
+
+function chkMC(gid, corrects, section) {
+  const picked = mcPick[gid];
+  if (!picked) { botSay('☝️ Selecciona una opción antes de verificar.'); return; }
+  const ok = corrects.map(c=>normalize(c)).includes(normalize(picked));
+  document.querySelectorAll('#'+gid+' .mc-opt').forEach(b => {
+    b.disabled = true;
+    const t = normalize(b.textContent);
+    if (corrects.map(c=>normalize(c)).includes(t)) b.classList.add('mok');
+    else if (t === normalize(picked) && !ok) b.classList.add('merr');
+  });
+  const corr = corrects.map(c=>`<strong>"${c}"</strong>`).join(' o ');
+  botSay(ok ? TIPS[section].ok : `${TIPS[section].err}<br><span style="font-size:.82rem;color:#666;margin-top:5px;display:block;">Opción correcta: ${corr}</span>`);
+  mark(gid, ok);
+}
+
+function rstMC(gid) {
+  document.querySelectorAll('#'+gid+' .mc-opt').forEach(b=>{b.className='mc-opt';b.disabled=false;});
+  delete mcPick[gid];
+  delete S[gid];
+  refreshScore();
+}
+
+// ── DRAG & DROP / TAP (reorder) ────────────
+function dstart(e) { dragEl = e.target; e.dataTransfer.effectAllowed='move'; }
+function dover(e)  { e.preventDefault(); e.currentTarget.classList.add('dov'); }
+function dleave(e) { e.currentTarget.classList.remove('dov'); }
+function ddrop(e, dzId, bkId) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('dov');
+  if (!dragEl) return;
+  const dz = document.getElementById(dzId);
+  const hint = dz.querySelector('.dhint'); if (hint) hint.remove();
+  dragEl.classList.add('placed');
+  dz.appendChild(dragEl);
+  dragEl = null;
+}
+function tap(chip, dzId, bkId) {
+  const dz = document.getElementById(dzId), bk = document.getElementById(bkId);
+  if (chip.parentElement.id === bkId) {
+    const hint = dz.querySelector('.dhint'); if (hint) hint.remove();
+    chip.classList.add('placed'); dz.appendChild(chip);
+  } else {
+    chip.classList.remove('placed'); bk.appendChild(chip);
+  }
+}
+function chkOrder(dzId, corrects, section) {
+  const chips = Array.from(document.querySelectorAll('#'+dzId+' .chip'));
+  if (!chips.length) { botSay('☝️ Arrastra o toca las palabras al área de respuesta.'); return; }
+  const sentence = chips.map(c=>c.textContent.trim()).join(' ').toLowerCase().replace(/[?.!,]/g,'').trim();
+  const ok = corrects.map(c=>c.toLowerCase().replace(/[?.!,]/g,'').trim()).includes(sentence);
+  const built = chips.map(c=>c.textContent).join(' ');
+  botSay(ok ? TIPS[section].ok : `${TIPS[section].err}<br><span style="font-size:.82rem;color:#666;margin-top:5px;display:block;">Tu orden: <em>"${built}"</em></span>`);
+  mark(dzId, ok);
+}
+function rstOrder(dzId, bkId) {
+  const dz=document.getElementById(dzId), bk=document.getElementById(bkId);
+  Array.from(dz.querySelectorAll('.chip')).forEach(c=>{c.classList.remove('placed');bk.appendChild(c);});
+  if (!dz.querySelector('.dhint')) { const h=document.createElement('span'); h.className='dhint'; h.textContent='Vacío'; dz.appendChild(h); }
+  delete S[dzId]; refreshScore();
+}
+
+// ── RESET HELPERS ──────────────────────────
+function rstFill(id) {
+  const el=document.getElementById(id); el.value=''; el.classList.remove('iok','ierr');
+  delete S[id]; refreshScore();
+}
+function rstDouble(id1,id2) {
+  [id1,id2].forEach(id=>{const el=document.getElementById(id);el.value='';el.classList.remove('iok','ierr');});
+  delete S['d9']; refreshScore();
+}
+function refreshScore() {
+  const c=Object.values(S).filter(Boolean).length;
+  const a=Object.keys(S).length;
+  document.getElementById('scoreN').textContent=c;
+  document.getElementById('prog').style.width=Math.min(a/39*100,100)+'%';
+}
+function resetAll() {
+  document.querySelectorAll('.ex-input').forEach(el=>{el.value='';el.classList.remove('iok','ierr');});
+  document.querySelectorAll('.mc-opt').forEach(b=>{b.className='mc-opt';b.disabled=false;});
+  ['a7','b6','c4'].forEach(id=>rstOrder('dz-'+id,'bk-'+id));
+  Object.keys(mcPick).forEach(k=>delete mcPick[k]);
+  Object.keys(S).forEach(k=>delete S[k]);
+  document.getElementById('scoreN').textContent='0';
+  document.getElementById('prog').style.width='0%';
+  document.getElementById('final-result').style.display='none';
+  botClose();
+}
+
+// ── SUBMIT ─────────────────────────────────
+function submitExam() {
+  const c=Object.values(S).filter(Boolean).length;
+  const pct=Math.round(c/39*100);
+  document.getElementById('scoreDisplay').textContent=c+'/39 ('+pct+'%)';
+  let msg='',det='';
+  if(pct>=90){msg='🏆 ¡Excelente!';det='Dominas el verbo "to be" en todas sus formas.';}
+  else if(pct>=75){msg='👍 ¡Muy bien!';det='Buen manejo. Revisa los ejercicios incorrectos.';}
+  else if(pct>=60){msg='📚 Buen esfuerzo';det='Practica más las formas que te costaron trabajo.';}
+  else{msg='💪 ¡Sigue practicando!';det='Repasa am/is/are y sus formas negativa e interrogativa.';}
+  document.getElementById('gradeMsg').textContent=msg;
+  document.getElementById('gradeDetail').textContent=det;
+  const fr=document.getElementById('final-result'); fr.style.display='block';
+  fr.scrollIntoView({behavior:'smooth',block:'center'});
+  botSay('📊 Resultado: <strong>'+c+'/39</strong>. '+det+' ¡Reinicia para volver a intentarlo!');
+}
+
+// ENTER key (desktop) + mobile keyboard "Done"/"Go" button
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.classList.contains('ex-input')){
+    e.preventDefault();
+    const b=e.target.closest('.ex-card')?.querySelector('.btn-check');
+    if(b) b.click();
+  }
+});
+// Prevent double-fire on mobile by using touchend with passive:false
+document.querySelectorAll('.btn-check,.btn-rst,#rbot-btn,.rbot-close').forEach(el=>{
+  el.addEventListener('touchend',function(e){
+    e.preventDefault();
+    this.click();
+  },{passive:false});
+});
+document.addEventListener('dragend',()=>{dragEl=null;});
+</script>
+</body>
+</html>
